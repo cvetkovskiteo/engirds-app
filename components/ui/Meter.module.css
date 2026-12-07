@@ -1,0 +1,66 @@
+.meter {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.label {
+  font-size: var(--text-sm);
+  color: var(--white-80);
+}
+
+.caption {
+  font-size: var(--text-sm);
+  color: var(--white);
+}
+
+.track {
+  position: relative;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--cyan-faint);
+}
+
+.fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--pct);
+  border-radius: var(--radius-pill);
+  background: var(--cyan-400);
+  box-shadow: 0 0 12px var(--cyan-glow);
+  transition: width var(--slow) var(--ease-out);
+}
+
+.success {
+  background: var(--success-soft);
+}
+
+.success .fill {
+  background: var(--success);
+  box-shadow: 0 0 12px var(--success-soft);
+}
+
+.warning {
+  background: var(--warning-soft);
+}
+
+.warning .fill {
+  background: var(--warning);
+  box-shadow: none;
+}
+
+.target {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--white);
+}

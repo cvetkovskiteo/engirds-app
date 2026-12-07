@@ -1,0 +1,8 @@
+.calm {
+  min-height: 100vh;
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse 80% 40% at 50% 0%, var(--navy-600), transparent 70%),
+    var(--navy-900);
+  color: var(--white);
+}

@@ -1,0 +1,31 @@
+.shell {
+  position: relative;
+  min-height: 100vh;
+  isolation: isolate;
+}
+
+.main {
+  position: relative;
+  z-index: var(--z-content);
+  min-height: 100vh;
+  transition:
+    opacity var(--slow) var(--ease-out),
+    transform var(--slow) var(--ease-out);
+}
+
+/* While the loading screen plays the page waits below; it slides up as the intro fades. */
+.shell[data-intro='play'] .main {
+  opacity: 0;
+  transform: translateY(32px);
+  pointer-events: none;
+  /* Safety net: if the intro never finishes, show the page anyway. */
+  animation: introFallback 0s linear 12s forwards;
+}
+
+@keyframes introFallback {
+  to {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+}

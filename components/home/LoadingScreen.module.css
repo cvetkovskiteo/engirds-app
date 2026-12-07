@@ -1,0 +1,168 @@
+.screen {
+  display: grid;
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-intro);
+  cursor: pointer;
+  user-select: none;
+  grid-template-rows: 1fr auto;
+  color: var(--white);
+}
+
+.leaving {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--slow) var(--ease-out);
+}
+
+/* Darken the top and bottom so text reads over the moving skyline; the middle stays vivid. */
+.veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, var(--navy-veil) 0%, transparent 34%),
+    linear-gradient(0deg, var(--navy-veil) 0%, var(--navy-scrim) 22%, transparent 48%);
+}
+
+.center {
+  position: relative;
+  align-self: center;
+  justify-self: center;
+  text-align: center;
+  margin-top: -8vh;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity var(--cinematic) var(--ease-out),
+    transform var(--cinematic) var(--ease-out);
+}
+
+.titleIn {
+  opacity: 1;
+  transform: none;
+}
+
+.title {
+  font-size: clamp(var(--text-2xl), 7.5vw, var(--text-display));
+  font-weight: var(--weight-thin);
+  letter-spacing: 0.32em;
+  /* Letter-spacing adds space after the last letter; shift back to stay centred. */
+  margin-right: -0.32em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: transparent;
+  background: linear-gradient(
+    100deg,
+    var(--white) 0%,
+    var(--white) 38%,
+    var(--cyan-200) 46%,
+    var(--cyan-400) 50%,
+    var(--cyan-200) 54%,
+    var(--white) 62%,
+    var(--white) 100%
+  );
+  background-size: 260% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 0 24px var(--cyan-glow));
+}
+
+.titleIn .title {
+  animation: sweep var(--cinematic) var(--ease-in-out) var(--base) 1 both;
+}
+
+@keyframes sweep {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0% 0;
+  }
+}
+
+.tagline {
+  margin-top: var(--space-4);
+  font-size: var(--text-md);
+  font-weight: var(--weight-light);
+  color: var(--white-80);
+  letter-spacing: 0.04em;
+}
+
+.bottom {
+  position: relative;
+  justify-self: center;
+  width: min(560px, 84vw);
+  padding-bottom: 9vh;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.tip {
+  display: flex;
+  gap: var(--space-3);
+  align-items: baseline;
+  min-height: 3em;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--white-80);
+  animation: tipIn var(--base) var(--ease-out) both;
+}
+
+.tip :global(.label) {
+  color: var(--cyan-200);
+  flex-shrink: 0;
+}
+
+@keyframes tipIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.meter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.track {
+  position: relative;
+  flex: 1;
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--white-12);
+  overflow: hidden;
+}
+
+.bar {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: var(--cyan-400);
+  box-shadow: 0 0 12px var(--cyan-glow);
+}
+
+.pct {
+  min-width: 4ch;
+  text-align: right;
+  font-size: var(--text-sm);
+  color: var(--cyan-200);
+}
+
+.skip {
+  font-size: var(--text-xs);
+  color: var(--white-60);
+  letter-spacing: 0.04em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .center {
+    transform: none;
+  }
+  .titleIn .title {
+    animation: none;
+  }
+}

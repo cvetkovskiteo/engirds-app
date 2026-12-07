@@ -1,0 +1,64 @@
+.card {
+  display: block;
+  width: 100%;
+  perspective: 1200px;
+  text-align: left;
+  border-radius: var(--radius-card);
+}
+
+.inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform var(--slow) var(--ease-in-out);
+}
+
+.flipped .inner {
+  transform: rotateY(180deg);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: var(--radius-card);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: border-color var(--fast) var(--ease-out);
+}
+
+.back {
+  transform: rotateY(180deg);
+  border-color: var(--cyan-glow);
+}
+
+.card:hover .face {
+  border-color: var(--cyan-400);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inner {
+    transition: none;
+    transform: none !important;
+  }
+  .face {
+    transition: opacity var(--base) var(--ease-out);
+    backface-visibility: visible;
+  }
+  .back {
+    transform: none;
+    opacity: 0;
+  }
+  .flipped .face:first-child {
+    opacity: 0;
+  }
+  .flipped .back {
+    opacity: 1;
+  }
+}

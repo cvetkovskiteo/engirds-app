@@ -1,0 +1,54 @@
+.glass {
+  position: relative;
+  color: var(--white);
+}
+
+.card {
+  border-radius: var(--radius-card);
+}
+
+.tile {
+  border-radius: var(--radius-tile);
+}
+
+.padded {
+  padding: var(--space-5);
+}
+
+.interactive {
+  transition:
+    transform var(--fast) var(--ease-out),
+    border-color var(--fast) var(--ease-out),
+    box-shadow var(--base) var(--ease-out);
+}
+
+.interactive:hover,
+.interactive:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--cyan-400);
+  box-shadow:
+    var(--glass-highlight),
+    0 0 0 1px var(--cyan-soft),
+    0 12px 36px var(--cyan-faint);
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.title {
+  margin-top: var(--space-1);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-light);
+  letter-spacing: -0.01em;
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}

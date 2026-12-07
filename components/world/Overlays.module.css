@@ -1,0 +1,69 @@
+.scrim,
+.grain,
+.vignette,
+.streak {
+  position: fixed;
+  pointer-events: none;
+  z-index: var(--z-overlay);
+}
+
+.scrim {
+  inset: 0;
+  transition: opacity var(--cinematic) var(--ease-in-out);
+}
+
+/* Home rows: darken only behind the title and the bottom, keep the sunset vivid. */
+.home {
+  background:
+    radial-gradient(ellipse 70% 40% at 30% 30%, var(--navy-scrim), transparent 70%),
+    linear-gradient(180deg, transparent 60%, var(--navy-scrim) 100%);
+}
+
+/* Sections: an even navy veil so dense text on glass stays above 4.5:1. */
+.section {
+  background: linear-gradient(180deg, var(--navy-scrim) 0%, var(--navy-veil) 100%);
+}
+
+.auth {
+  background:
+    radial-gradient(ellipse 55% 45% at 22% 62%, var(--navy-veil), transparent 80%),
+    linear-gradient(90deg, transparent 50%, var(--navy-scrim) 100%);
+}
+
+.grain {
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  opacity: 0.07;
+  background-repeat: repeat;
+  animation: grain 900ms steps(5) infinite;
+  will-change: transform;
+}
+
+@keyframes grain {
+  0% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-3%, 2%, 0); }
+  40% { transform: translate3d(2%, -4%, 0); }
+  60% { transform: translate3d(-4%, -1%, 0); }
+  80% { transform: translate3d(3%, 3%, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+.vignette {
+  inset: 0;
+  background: radial-gradient(ellipse 120% 95% at 50% 45%, transparent 55%, var(--navy-scrim) 100%);
+}
+
+.streak {
+  top: 20%;
+  left: 0;
+  width: 60vw;
+  height: 140px;
+  opacity: 0;
+  transform: translate3d(-70vw, 0, 0) rotate(-24deg);
+  background: linear-gradient(90deg, transparent 0%, currentColor 45%, var(--white) 50%, currentColor 55%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, var(--navy-900) 48%, var(--navy-900) 52%, transparent 100%);
+  filter: blur(6px);
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}

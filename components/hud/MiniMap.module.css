@@ -1,0 +1,131 @@
+.button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  transition:
+    transform var(--fast) var(--ease-out),
+    box-shadow var(--base) var(--ease-out);
+}
+
+.button:hover,
+.button:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--cyan-glow);
+}
+
+.radar {
+  position: relative;
+  display: block;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid var(--cyan-glow);
+  background: var(--glass-solid);
+}
+
+.big {
+  width: min(260px, 70vw);
+  height: min(260px, 70vw);
+  justify-self: center;
+}
+
+.sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--cyan-glow), var(--cyan-faint) 18%, transparent 30%);
+  animation: sweep 4s linear infinite;
+}
+
+@keyframes sweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ring {
+  fill: none;
+  stroke: var(--cyan-soft);
+  stroke-width: 1;
+}
+
+.axis {
+  stroke: var(--cyan-faint);
+  stroke-width: 1;
+}
+
+.core {
+  fill: var(--cyan-200);
+}
+
+.dot {
+  fill: var(--white-60);
+}
+
+.dotHot {
+  fill: var(--cyan-400);
+  filter: drop-shadow(0 0 3px var(--cyan-glow));
+}
+
+.dotLabel {
+  fill: var(--white-80);
+  font-size: 4.2px;
+  font-family: var(--font-sans);
+}
+
+.modalBody {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.list {
+  list-style: none;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-input);
+  background: var(--white-06);
+  font-size: var(--text-sm);
+}
+
+.itemLabel {
+  font-weight: var(--weight-semibold);
+}
+
+.key,
+.keyHot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--white-60);
+}
+
+.keyHot {
+  background: var(--cyan-400);
+  box-shadow: 0 0 8px var(--cyan-glow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sweep {
+    animation: none;
+  }
+}
+
+:global([data-lite='true']) .sweep {
+  animation-duration: 8s;
+}

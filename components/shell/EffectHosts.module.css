@@ -1,0 +1,201 @@
+/* Banner: a cinematic band across the screen. */
+.banner {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-banner);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  animation: bannerOut var(--slow) var(--ease-in-out) 2600ms forwards;
+}
+
+.band {
+  width: 100%;
+  padding: var(--space-6) var(--space-5);
+  text-align: center;
+  background: linear-gradient(90deg, transparent, var(--navy-veil) 18%, var(--navy-veil) 82%, transparent);
+  border-top: 1px solid var(--tone);
+  border-bottom: 1px solid var(--tone);
+  box-shadow: 0 0 48px var(--tone-glow);
+  animation: bandIn var(--slow) var(--ease-out) both;
+}
+
+.success {
+  --tone: var(--success);
+  --tone-glow: var(--success-soft);
+}
+
+.warning {
+  --tone: var(--warning);
+  --tone-glow: var(--warning-soft);
+}
+
+.neutral {
+  --tone: var(--cyan-400);
+  --tone-glow: var(--cyan-soft);
+}
+
+.bannerTitle {
+  font-size: clamp(var(--text-xl), 5vw, var(--text-3xl));
+  font-weight: var(--weight-thin);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  animation: textIn var(--slow) var(--ease-out) 120ms both;
+}
+
+.bannerSub {
+  margin-top: var(--space-2);
+  font-size: var(--text-md);
+  color: var(--white-80);
+  animation: textIn var(--slow) var(--ease-out) 220ms both;
+}
+
+@keyframes bandIn {
+  from {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+}
+
+@keyframes textIn {
+  from {
+    opacity: 0;
+    letter-spacing: 0.5em;
+  }
+}
+
+@keyframes bannerOut {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Toasts: top right, below the HUD. */
+.toasts {
+  position: fixed;
+  top: calc(var(--space-9) - var(--space-3));
+  right: var(--space-5);
+  z-index: var(--z-toast);
+  display: grid;
+  gap: var(--space-2);
+  justify-items: end;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: min(380px, calc(100vw - 2 * var(--space-5)));
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-input);
+  border: var(--glass-border);
+  background: var(--glass-solid);
+  box-shadow: var(--glass-shadow);
+  font-size: var(--text-sm);
+  animation:
+    toastIn var(--base) var(--ease-out) both,
+    toastOut var(--base) var(--ease-in-out) 2700ms forwards;
+}
+
+.toast svg {
+  flex-shrink: 0;
+}
+
+.info svg {
+  color: var(--cyan-400);
+}
+
+.success svg {
+  color: var(--success);
+}
+
+.warning svg {
+  color: var(--warning);
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+
+@keyframes toastOut {
+  to {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+
+/* Level-up: bottom centre with a particle burst. */
+.level {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-8);
+  z-index: var(--z-toast);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-6) var(--space-4) var(--space-4);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--cyan-glow);
+  background: var(--glass-solid);
+  box-shadow:
+    0 0 32px var(--cyan-soft),
+    var(--glass-shadow);
+  translate: -50% 0;
+  animation:
+    levelIn var(--slow) var(--ease-out) both,
+    toastOut var(--slow) var(--ease-in-out) 3600ms forwards;
+}
+
+.particles {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 360px;
+  height: 200px;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.levelIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--cyan-400);
+  color: var(--navy-900);
+  box-shadow: 0 0 20px var(--cyan-glow);
+}
+
+.levelTitle {
+  font-weight: var(--weight-semibold);
+}
+
+.levelDetail {
+  font-size: var(--text-sm);
+  color: var(--white-80);
+}
+
+@keyframes levelIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.92);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .band,
+  .bannerTitle,
+  .bannerSub,
+  .toast,
+  .level {
+    animation-name: none;
+  }
+  .banner {
+    animation: bannerOut var(--base) linear 2900ms forwards;
+  }
+}

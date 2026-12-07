@@ -1,0 +1,30 @@
+.control {
+  padding: 0 var(--space-1);
+}
+
+.input {
+  text-align: center;
+}
+
+.step {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: calc(var(--radius-input) - 4px);
+  color: var(--white-80);
+  transition:
+    background var(--fast) var(--ease-out),
+    color var(--fast) var(--ease-out);
+}
+
+.step:hover:not(:disabled) {
+  background: var(--cyan-soft);
+  color: var(--white);
+}
+
+.step:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}

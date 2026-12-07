@@ -1,0 +1,344 @@
+// Test Market database schema.
+// Local: SQLite. Keep everything Postgres-compatible: no provider-specific
+// column types, money as integer cents, JSON stored as text.
+// To move to Postgres: set provider = "postgresql", point DATABASE_URL at the
+// hosted database and create a fresh baseline migration (see CLAUDE.md).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  FOUNDER
+  PARTNER
+  ADMIN
+}
+
+enum DataMode {
+  DEMO
+  LIVE
+}
+
+enum JobStatus {
+  PENDING
+  RUNNING
+  DONE
+  FAILED
+}
+
+model User {
+  id           String          @id @default(cuid())
+  email        String          @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  roles        UserRole[]
+  sessions     Session[]
+  preference   UserPreference?
+  products      Product[]
+  experiments   Experiment[]
+  notifications Notification[]
+}
+
+// A user can hold several roles (for example founder + partner).
+model UserRole {
+  id        String   @id @default(cuid())
+  userId    String
+  role      Role
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, role])
+}
+
+// Server-side sessions. The cookie holds a random token; only its SHA-256 hash is stored.
+model Session {
+  id         String   @id @default(cuid())
+  tokenHash  String   @unique
+  userId     String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  lastSeenAt DateTime @default(now())
+  userAgent  String?
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// Per-user interface settings (sound, Lite mode, data view).
+model UserPreference {
+  userId     String   @id
+  muted      Boolean  @default(true)
+  volume     Float    @default(0.15)
+  liteMode   Boolean  @default(false)
+  dataMode   DataMode @default(DEMO)
+  activeView Role?
+  updatedAt  DateTime @updatedAt
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// Database-backed job queue, processed by the worker (worker/index.ts).
+model Job {
+  id          String    @id @default(cuid())
+  type        String
+  payload     String    @default("{}")
+  status      JobStatus @default(PENDING)
+  runAt       DateTime  @default(now())
+  attempts    Int       @default(0)
+  maxAttempts Int       @default(5)
+  dedupeKey   String?   @unique
+  lockedAt    DateTime?
+  lockedBy    String?
+  lastError   String?
+  result      String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  finishedAt  DateTime?
+
+  @@index([status, runAt])
+}
+
+// The worker writes a heartbeat so the app can show whether it is running.
+model WorkerHeartbeat {
+  id        String   @id
+  pid       Int
+  startedAt DateTime
+  beatAt    DateTime
+  processed Int      @default(0)
+}
+
+// ---------- Market tests (simple flow: product → marketplaces → goal → launch → feedback) ----------
+
+enum ProductKind {
+  PHYSICAL
+  DIGITAL
+  PILOT
+}
+
+enum ExperimentStatus {
+  DRAFT
+  RUNNING
+  CLOSED
+}
+
+// How a channel is connected. ASSISTED: the app prepares the listing, the founder posts it.
+enum ChannelMethod {
+  ASSISTED
+  AUTOMATIC
+  PARTNER
+  DIRECT
+}
+
+enum PlacementStatus {
+  PENDING
+  PREPARED
+  SCHEDULED
+  PUBLISHED
+  DECLINED
+  FAILED
+  CANCELED
+  UNCERTAIN
+}
+
+enum OrderSource {
+  MANUAL
+  IMPORTED
+  CHECKOUT
+}
+
+// What a founder sells. Editable; each launch freezes a copy in OfferVersion.
+model Product {
+  id          String         @id @default(cuid())
+  founderId   String
+  name        String
+  pitch       String
+  description String         @default("")
+  audience    String         @default("")
+  category    String         @default("")
+  kind        ProductKind    @default(PHYSICAL)
+  priceCents  Int
+  currency    String         @default("EUR")
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  founder     User           @relation(fields: [founderId], references: [id], onDelete: Cascade)
+  images      ProductImage[]
+  versions    OfferVersion[]
+  experiments Experiment[]
+
+  @@index([founderId])
+}
+
+// Product photos, stored privately in storage/uploads (never in /public).
+model ProductImage {
+  id        String   @id @default(cuid())
+  productId String
+  fileName  String
+  mime      String
+  bytes     Int
+  position  Int      @default(0)
+  createdAt DateTime @default(now())
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+}
+
+// Immutable copy of the offer (product, price, photos) taken when a test launches.
+model OfferVersion {
+  id          String       @id @default(cuid())
+  productId   String
+  snapshot    String
+  priceCents  Int
+  currency    String
+  createdAt   DateTime     @default(now())
+  product     Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+  experiments Experiment[]
+}
+
+// Where an offer can be put: marketplaces, social posts, the founder's own link.
+model Channel {
+  id          String        @id @default(cuid())
+  key         String        @unique
+  name        String
+  kind        String
+  method      ChannelMethod @default(ASSISTED)
+  audience    String
+  accepts     String
+  feeNote     String
+  connectNote String
+  titleLimit  Int?
+  textLimit   Int?
+  linksInText Boolean       @default(false)
+  position    Int           @default(0)
+  placements  Placement[]
+}
+
+// One market test: the locked rule, the dates and where the offer is placed.
+model Experiment {
+  id             String           @id @default(cuid())
+  founderId      String
+  productId      String
+  offerVersionId String?
+  name           String
+  hypothesis     String
+  minSales       Int
+  minViews       Int              @default(0)
+  days           Int
+  budgetCents    Int              @default(0)
+  currency       String           @default("EUR")
+  mode           DataMode         @default(LIVE)
+  status         ExperimentStatus @default(DRAFT)
+  launchKey      String?          @unique
+  startAt        DateTime?
+  endAt          DateTime?
+  lockedAt       DateTime?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  founder        User             @relation(fields: [founderId], references: [id], onDelete: Cascade)
+  product        Product          @relation(fields: [productId], references: [id], onDelete: Cascade)
+  offerVersion   OfferVersion?    @relation(fields: [offerVersionId], references: [id])
+  placements     Placement[]
+  orders         Order[]
+  snapshots      ReportSnapshot[]
+  decisions      Decision[]
+
+  @@index([founderId, mode])
+}
+
+// The offer in one channel: its listing, status, tracked short code and cost.
+model Placement {
+  id           String          @id @default(cuid())
+  experimentId String
+  channelId    String
+  status       PlacementStatus @default(PREPARED)
+  shortCode    String          @unique
+  listingUrl   String?
+  listedAt     DateTime?
+  costCents    Int             @default(0)
+  costKnown    Boolean         @default(true)
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  experiment   Experiment      @relation(fields: [experimentId], references: [id], onDelete: Cascade)
+  channel      Channel         @relation(fields: [channelId], references: [id])
+  orders       Order[]
+  stats        PlacementStat[]
+
+  @@unique([experimentId, channelId])
+}
+
+// A sale: logged by hand, imported from a marketplace CSV, or (Part 2) paid at checkout.
+// Each order counts as one buyer.
+model Order {
+  id            String      @id @default(cuid())
+  experimentId  String
+  placementId   String?
+  source        OrderSource @default(MANUAL)
+  externalId    String?
+  quantity      Int         @default(1)
+  amountCents   Int
+  feeCents      Int         @default(0)
+  refundedCents Int         @default(0)
+  currency      String
+  mode          DataMode    @default(LIVE)
+  soldAt        DateTime
+  note          String?
+  createdAt     DateTime    @default(now())
+  experiment    Experiment  @relation(fields: [experimentId], references: [id], onDelete: Cascade)
+  placement     Placement?  @relation(fields: [placementId], references: [id])
+
+  @@unique([placementId, externalId])
+  @@index([experimentId])
+}
+
+// Views, likes and messages copied from a marketplace. Applause, never evidence.
+model PlacementStat {
+  id          String    @id @default(cuid())
+  placementId String
+  views       Int       @default(0)
+  likes       Int       @default(0)
+  messages    Int       @default(0)
+  at          DateTime  @default(now())
+  placement   Placement @relation(fields: [placementId], references: [id], onDelete: Cascade)
+
+  @@index([placementId])
+}
+
+// Frozen feedback, written by the worker (day 1) and at the end of a test.
+model ReportSnapshot {
+  id           String     @id @default(cuid())
+  experimentId String
+  day          Int
+  data         String
+  createdAt    DateTime   @default(now())
+  experiment   Experiment @relation(fields: [experimentId], references: [id], onDelete: Cascade)
+
+  @@unique([experimentId, day])
+}
+
+model Decision {
+  id           String     @id @default(cuid())
+  experimentId String
+  choice       String
+  reason       String?
+  createdAt    DateTime   @default(now())
+  experiment   Experiment @relation(fields: [experimentId], references: [id], onDelete: Cascade)
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  kind      String
+  title     String
+  body      String
+  href      String?
+  createdAt DateTime  @default(now())
+  seenAt    DateTime?
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, seenAt])
+}

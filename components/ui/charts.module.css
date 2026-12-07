@@ -1,0 +1,242 @@
+.figure {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  min-width: 0;
+}
+
+.title {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  font-size: var(--text-xs);
+  color: var(--white-80);
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.keyLine,
+.keyDashed {
+  display: inline-block;
+  width: 16px;
+  height: 0;
+  border-top: 2px solid var(--cyan-400);
+}
+
+.keyDashed {
+  border-top: 2px dashed var(--white-60);
+}
+
+.plot {
+  position: relative;
+  width: 100%;
+  touch-action: pan-y;
+}
+
+.plot svg {
+  display: block;
+  overflow: visible;
+}
+
+.grid {
+  stroke: var(--white-06);
+  stroke-width: 1;
+}
+
+.baseline {
+  stroke: var(--white-12);
+  stroke-width: 1;
+}
+
+.tick {
+  fill: var(--white-60);
+  font-size: 11px;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.areaStop {
+  stop-color: var(--cyan-400);
+}
+
+.line,
+.lineComparison {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.line {
+  stroke: var(--cyan-400);
+}
+
+.lineComparison {
+  stroke: var(--white-60);
+  stroke-dasharray: 5 5;
+}
+
+.dot,
+.dotComparison {
+  stroke: var(--navy-800);
+  stroke-width: 2;
+}
+
+.dot {
+  fill: var(--cyan-400);
+}
+
+.dotComparison {
+  fill: var(--white-60);
+}
+
+.endLabel {
+  fill: var(--white);
+  font-size: 12px;
+  font-weight: var(--weight-semibold);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.crosshair {
+  stroke: var(--white-30);
+  stroke-width: 1;
+}
+
+.tooltip {
+  position: absolute;
+  width: 150px;
+  pointer-events: none;
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-input);
+  border: var(--glass-border);
+  background: var(--glass-solid);
+  box-shadow: var(--glass-shadow);
+  font-size: var(--text-xs);
+  transform: translateY(-100%);
+}
+
+.tipRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--white-80);
+}
+
+.tipRow b {
+  margin-left: auto;
+  color: var(--white);
+}
+
+.bars {
+  list-style: none;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.barRow {
+  display: grid;
+  gap: var(--space-1);
+  transition: opacity var(--base) var(--ease-out);
+}
+
+.dim {
+  opacity: 0.5;
+}
+
+.barLabel {
+  font-size: var(--text-sm);
+  color: var(--white-80);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.barTrack {
+  position: relative;
+  height: 20px;
+  margin-right: 56px;
+}
+
+.bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 0 4px 4px 0;
+  background: var(--cyan-400);
+  transition:
+    width var(--slow) var(--ease-out),
+    filter var(--fast) var(--ease-out);
+}
+
+.barRow:hover .bar {
+  filter: brightness(1.15);
+}
+
+.barValue {
+  position: absolute;
+  top: 50%;
+  transform: translate(8px, -50%);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+}
+
+.footnote {
+  font-size: var(--text-xs);
+  color: var(--white-60);
+}
+
+.funnel {
+  list-style: none;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.funnelRow {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.funnelHead {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--white-80);
+}
+
+.funnelHead b {
+  color: var(--white);
+  font-weight: var(--weight-semibold);
+}
+
+.rate {
+  color: var(--white-60);
+  font-size: var(--text-xs);
+}
+
+.funnelTrack {
+  height: 14px;
+  border-radius: 4px;
+  background: var(--cyan-faint);
+  overflow: hidden;
+}
+
+.funnelBar {
+  display: block;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+  background: var(--cyan-400);
+}

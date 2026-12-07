@@ -1,0 +1,9 @@
+.input {
+  color-scheme: dark;
+  font-size: var(--text-sm);
+}
+
+.input::-webkit-calendar-picker-indicator {
+  opacity: 0.7;
+  cursor: pointer;
+}

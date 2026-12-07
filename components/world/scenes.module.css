@@ -1,0 +1,156 @@
+.scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Animations exist on every scene but only run while the scene is active (focused tile). */
+.scene * {
+  animation-play-state: paused;
+}
+
+.active * {
+  animation-play-state: running;
+}
+
+.blink {
+  animation: blink 2.8s steps(1, end) infinite;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+  40% {
+    opacity: 0.12;
+  }
+  70% {
+    opacity: 0.9;
+  }
+}
+
+.flicker {
+  animation: flicker 3.2s linear infinite;
+}
+
+.flickerSlow {
+  animation: flicker 5.4s linear infinite;
+}
+
+@keyframes flicker {
+  0%,
+  18%,
+  22%,
+  25%,
+  53%,
+  57%,
+  100% {
+    opacity: 1;
+  }
+  20%,
+  24%,
+  55% {
+    opacity: 0.25;
+  }
+}
+
+.sway {
+  transform-box: view-box;
+  animation: sway 7s var(--ease-in-out) infinite alternate;
+  transform-origin: 0 0;
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-1.6deg);
+  }
+  to {
+    transform: rotate(1.6deg);
+  }
+}
+
+.wave {
+  animation: wave 3.2s var(--ease-in-out) infinite;
+}
+
+@keyframes wave {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  30% {
+    opacity: 0.95;
+  }
+  60% {
+    opacity: 0.35;
+  }
+}
+
+.beacon {
+  animation: beacon 1.6s steps(1, end) infinite;
+}
+
+@keyframes beacon {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+
+.shimmer {
+  transform-box: fill-box;
+}
+
+.ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ripple 2.4s var(--ease-in-out) infinite alternate;
+}
+
+@keyframes ripple {
+  from {
+    transform: translateX(-6%) scaleX(0.92);
+    opacity: 0.35;
+  }
+  to {
+    transform: translateX(6%) scaleX(1.06);
+  }
+}
+
+.streakMove {
+  animation: streak 4s var(--ease-in-out) infinite;
+  /* Paused (unfocused) tiles freeze mid-sweep, so the streak is still visible. */
+  animation-delay: -1.8s;
+}
+
+@keyframes streak {
+  0% {
+    transform: translate(-40%, 18%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(60%, -26%);
+    opacity: 0;
+  }
+}
+
+/* Lite mode turns ambient life off: tile scenes stay still. */
+:global([data-lite='true']) .active * {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .active * {
+    animation-play-state: paused;
+  }
+}

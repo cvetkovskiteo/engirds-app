@@ -1,0 +1,31 @@
+# dependencies and runtime
+node_modules/
+.runtime/
+
+# Next.js
+.next/
+.next-e2e/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# secrets
+.env.local
+.env*.local
+
+# local data
+prisma/*.db
+prisma/*.db-journal
+prisma/*.db-wal
+prisma/*.db-shm
+storage/
+
+# tests
+test-results/
+playwright-report/
+coverage/
+
+# OS / editor
+.DS_Store
+*.log
+/.claude/launch.json

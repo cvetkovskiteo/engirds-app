@@ -1,0 +1,107 @@
+/*
+ * Test Market design tokens. The single source of truth for colour, shape,
+ * glass, type, space, motion and layers. Mirrored in lib/tokens.ts
+ * (tests/unit/tokens.test.ts keeps the two in sync). Nothing is hard-coded elsewhere.
+ */
+:root {
+  /* Colour: interface */
+  --navy-900: #050B1A;
+  --navy-800: #0B1E3F;
+  --navy-600: #16315F;
+  --cyan-400: #22D3EE;
+  --cyan-200: #A5F3FC;
+  --white: #F5F9FF;
+  --white-80: rgba(245, 249, 255, 0.8);
+  --white-60: rgba(245, 249, 255, 0.6);
+  --white-30: rgba(245, 249, 255, 0.3);
+  --white-12: rgba(245, 249, 255, 0.12);
+  --white-06: rgba(245, 249, 255, 0.06);
+  --success: #39FF88;
+  --warning: #FF5A6E;
+
+  /* Colour: sunset sky (backgrounds only, never UI) */
+  --sunset-pink: #FF5E8A;
+  --sunset-orange: #FF8A4C;
+  --sunset-peach: #FFC27A;
+  --sunset-purple: #7B3FA0;
+
+  /* Colour: accent alphas */
+  --cyan-glow: rgba(34, 211, 238, 0.45);
+  --cyan-soft: rgba(34, 211, 238, 0.16);
+  --cyan-faint: rgba(34, 211, 238, 0.08);
+  --success-soft: rgba(57, 255, 136, 0.14);
+  --warning-soft: rgba(255, 90, 110, 0.14);
+  --navy-scrim: rgba(5, 11, 26, 0.55);
+  --navy-veil: rgba(5, 11, 26, 0.8);
+
+  /* Shape */
+  --radius-tile: 24px;
+  --radius-card: 16px;
+  --radius-input: 12px;
+  --radius-sm: 6px;
+  --radius-pill: 999px;
+
+  /* Glass */
+  --glass-bg: rgba(11, 30, 63, 0.45);
+  --glass-solid: rgba(11, 30, 63, 0.92);
+  --glass-blur: blur(24px) saturate(140%);
+  --glass-blur-sm: blur(12px);
+  --glass-border: 1px solid rgba(245, 249, 255, 0.12);
+  --glass-highlight: inset 0 1px 0 rgba(245, 249, 255, 0.14);
+  --glass-shadow: 0 24px 64px rgba(5, 11, 26, 0.45);
+
+  /* Type */
+  --font-sans: var(--font-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --weight-thin: 200;
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --text-label: 11px;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-md: 16px;
+  --text-lg: 20px;
+  --text-xl: 28px;
+  --text-2xl: 40px;
+  --text-3xl: 56px;
+  --text-display: 72px;
+  --label-tracking: 0.18em;
+  --headline-tracking: -0.02em;
+  --title-tracking: 0.5em;
+  --leading-tight: 1.1;
+  --leading-body: 1.55;
+
+  /* Space */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --fast: 150ms;
+  --base: 300ms;
+  --slow: 600ms;
+  --zoom: 700ms;
+  --stagger: 60ms;
+  --cinematic: 1200ms;
+
+  /* Layers */
+  --z-world: 0;
+  --z-backdrop: 1;
+  --z-overlay: 2;
+  --z-content: 10;
+  --z-zoom: 20;
+  --z-hud: 30;
+  --z-modal: 40;
+  --z-toast: 50;
+  --z-banner: 60;
+  --z-intro: 70;
+  --z-fps: 80;
+}

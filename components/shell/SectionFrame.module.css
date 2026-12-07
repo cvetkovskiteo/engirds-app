@@ -1,0 +1,105 @@
+.frame {
+  min-height: 100vh;
+  padding: calc(var(--space-9) + var(--space-2)) var(--space-8) var(--space-9);
+}
+
+.inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  gap: var(--space-6);
+}
+
+.header,
+.item {
+  min-width: 0;
+}
+
+/* A content block can hold several pieces (a fragment); each one staggers in on its own. */
+.item {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.item > * {
+  min-width: 0;
+  --d: 0;
+}
+
+.item > :nth-child(2) { --d: 1; }
+.item > :nth-child(3) { --d: 2; }
+.item > :nth-child(4) { --d: 3; }
+.item > :nth-child(5) { --d: 4; }
+.item > :nth-child(n + 6) { --d: 5; }
+
+.wait .header,
+.wait .item > * {
+  opacity: 0;
+}
+
+.enter .header {
+  animation: itemIn var(--slow) var(--ease-out) both;
+}
+
+.enter .item > * {
+  animation: itemIn var(--slow) var(--ease-out) both;
+  animation-delay: calc((var(--i) + var(--d)) * var(--stagger));
+}
+
+@keyframes itemIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.back {
+  margin-left: calc(-1 * var(--space-3));
+}
+
+.titleRow {
+  margin-top: var(--space-4);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+}
+
+.title {
+  font-size: clamp(var(--text-xl), 4vw, var(--text-2xl));
+  font-weight: var(--weight-thin);
+  line-height: 1.1;
+}
+
+.description {
+  margin-top: var(--space-2);
+  max-width: 60ch;
+  font-size: var(--text-md);
+  line-height: 1.5;
+  color: var(--white-80);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+@media (max-width: 720px) {
+  .frame {
+    padding: var(--space-9) var(--space-5) var(--space-8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter .header,
+  .enter .item > * {
+    animation-name: fadeIn;
+  }
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+  }
+}
